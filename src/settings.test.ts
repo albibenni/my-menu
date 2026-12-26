@@ -1,4 +1,3 @@
-import type { SettingDefinitionGroup } from "obsidian";
 import { describe, expect, it, vi } from "vitest";
 import { MyMenuSettingTab } from "./settings";
 import { cloneDefaultSettings } from "./settings-schema";
@@ -21,8 +20,7 @@ describe("MyMenuSettingTab", () => {
     expect(
       definitions.some(
         (definition) =>
-          "type" in definition &&
-          (definition as SettingDefinitionGroup).heading === "Toolbar",
+          "heading" in definition && definition.heading === "Toolbar",
       ),
     ).toBe(true);
     expect(updateSettings).toHaveBeenCalledWith(
